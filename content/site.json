@@ -1,0 +1,143 @@
+{
+  "site": {
+    "title": "Maison Éclat — Brand · Marketing · Applied AI",
+    "description": "Maison Éclat is a small studio for brand identity, marketing and applied AI — logos, launch campaigns, social content, AI video and workflow automation.",
+    "brand_name": "MAISON ÉCLAT",
+    "logo": "/images/logo.png",
+    "logo_alt": "Maison Éclat — Brand · Marketing · Applied AI",
+    "contact_email": "hello@maisoneclatstudio.co.uk",
+    "show_clock": true
+  },
+  "newsprint": {
+    "headline": "ÉCLAT",
+    "text": "Ideas pinned, cut, taped and shipped. A small studio for brands that would rather be remembered than merely seen. Identity, campaigns and the quiet machinery of applied AI that keeps it all moving. Design is thinking made visible."
+  },
+  "menu": [
+    { "label": "Brand", "target": "brand", "hide_on_mobile": false },
+    { "label": "Marketing", "target": "marketing", "hide_on_mobile": false },
+    { "label": "Applied AI", "target": "ai", "hide_on_mobile": false },
+    { "label": "Work", "target": "work", "hide_on_mobile": true },
+    { "label": "Contact", "target": "contact", "hide_on_mobile": true }
+  ],
+  "dock": [
+    { "label": "Brand", "symbol": "text", "short_text": "B", "colour": "red", "target": "brand" },
+    { "label": "Marketing", "symbol": "text", "short_text": "M", "colour": "yellow", "target": "marketing" },
+    { "label": "Applied AI", "symbol": "text", "short_text": "AI", "colour": "ink", "target": "ai", "divider_after": true },
+    { "label": "Work", "symbol": "folder", "short_text": "", "colour": "white", "target": "work" },
+    { "label": "About", "symbol": "person", "short_text": "", "colour": "paper", "target": "about" },
+    { "label": "Contact", "symbol": "mail", "short_text": "", "colour": "blue", "target": "contact" }
+  ],
+  "notes": [
+    { "title": "Brand", "subtitle": "logos, identity, print & packaging", "colour": "yellow", "target": "brand", "x": 9, "y": 22, "rotate": -5, "anchor": "left-top" },
+    { "title": "Marketing", "subtitle": "launches, social, outreach that lands", "colour": "paper", "target": "marketing", "x": 8, "y": 20, "rotate": 4, "anchor": "right-top" },
+    { "title": "Applied AI", "subtitle": "video, imagery & automation", "colour": "yellow", "target": "ai", "x": 11, "y": 20, "rotate": -3, "anchor": "right-bottom" },
+    { "title": "Say hello →", "subtitle": "hello@maisoneclatstudio.co.uk", "colour": "paper", "target": "contact", "x": 12, "y": 18, "rotate": 3, "anchor": "left-bottom" }
+  ],
+  "scribbles": [
+    { "text": "turning ideas into\nvisual stories", "x": 23, "y": 12, "anchor": "left-top", "arrow": true },
+    { "text": "drag the icons —\ndouble-click to open", "x": 22, "y": 11, "anchor": "right-bottom", "arrow": false }
+  ],
+  "icons": [
+    { "label": "Logo systems", "style": "red", "glyph": "É", "image": "", "target": "brand", "x": 16, "y": 34 },
+    { "label": "Identity", "style": "dots-stripe", "glyph": "", "image": "", "target": "brand", "x": 25, "y": 20 },
+    { "label": "Print & pack", "style": "paper", "glyph": "✦", "image": "", "target": "brand", "x": 20, "y": 56 },
+    { "label": "Launches", "style": "yellow", "glyph": "→", "image": "", "target": "marketing", "x": 70, "y": 16 },
+    { "label": "Social packs", "style": "ink", "glyph": "#", "image": "", "target": "marketing", "x": 80, "y": 40 },
+    { "label": "Outreach", "style": "dots", "glyph": "@", "image": "", "target": "marketing", "x": 66, "y": 60 },
+    { "label": "Search & SEO", "style": "paper-rings", "glyph": "", "image": "", "target": "marketing", "x": 86, "y": 47 },
+    { "label": "AI video", "style": "ink", "glyph": "▶", "image": "", "target": "ai", "x": 31, "y": 72 },
+    { "label": "AI imagery", "style": "red-ring", "glyph": "", "image": "", "target": "ai", "x": 58, "y": 78 },
+    { "label": "Automation", "style": "yellow", "glyph": "⚙", "image": "", "target": "ai", "x": 45, "y": 76 },
+    { "label": "Work", "style": "paper-bars", "glyph": "", "image": "", "target": "work", "x": 7, "y": 48 }
+  ],
+  "windows": [
+    {
+      "id": "brand",
+      "tab_title": "Brand",
+      "heading": "Make it",
+      "highlight": "unmistakable",
+      "lede": "A brand people recognise from across the room.",
+      "body": "",
+      "items": [
+        { "title": "Logo & identity", "text": "Wordmarks, marks and the system around them: colour, type and how it all behaves." },
+        { "title": "Brand guidelines", "text": "A short, usable guide so everything you make looks like it came from the same place." },
+        { "title": "Print & packaging", "text": "Invoices, cards, labels, tags, merch and packaging that carry the brand properly." }
+      ],
+      "show_work": false,
+      "cta_label": "Start a brand project →",
+      "cta_link": "mailto:hello@maisoneclatstudio.co.uk?subject=Brand%20enquiry"
+    },
+    {
+      "id": "marketing",
+      "tab_title": "Marketing",
+      "heading": "Get it in front of",
+      "highlight": "the right people",
+      "lede": "Less noise, more conversations that turn into customers.",
+      "body": "",
+      "items": [
+        { "title": "Launch campaigns", "text": "Launch readiness, landing-page copy and a plan for the first months in market." },
+        { "title": "Social & community content", "text": "Posts, WhatsApp packs and short-form content written and designed for you." },
+        { "title": "Prospect research & outreach", "text": "Finding and checking the right businesses, then reaching them properly and within the rules." },
+        { "title": "Being found on Google", "text": "The SEO basics done right: titles, descriptions, Business Profile and Search Console." }
+      ],
+      "show_work": false,
+      "cta_label": "Talk about a launch →",
+      "cta_link": "mailto:hello@maisoneclatstudio.co.uk?subject=Marketing%20enquiry"
+    },
+    {
+      "id": "ai",
+      "tab_title": "Applied AI",
+      "heading": "AI that does",
+      "highlight": "real work",
+      "lede": "Not a gimmick, just less admin and better content.",
+      "body": "",
+      "items": [
+        { "title": "AI explainer video", "text": "Short explainers presented by an AI avatar, with consent, clearly labelled." },
+        { "title": "AI product imagery", "text": "Campaign, lifestyle and studio-style images without a full shoot." },
+        { "title": "Workflow automation", "text": "Reminders, onboarding, proposals and the repetitive jobs that eat your week." },
+        { "title": "App & tool reviews", "text": "A plain-English look at the software you already have and what to improve first." }
+      ],
+      "show_work": false,
+      "cta_label": "Explore what AI could do →",
+      "cta_link": "mailto:hello@maisoneclatstudio.co.uk?subject=Applied%20AI%20enquiry"
+    },
+    {
+      "id": "work",
+      "tab_title": "Work",
+      "heading": "Selected",
+      "highlight": "work",
+      "lede": "",
+      "body": "Case studies are being written up. In the meantime, ask and we'll walk you through recent identity, campaign and AI-video projects on a call.",
+      "items": [],
+      "show_work": true,
+      "cta_label": "Ask to see work →",
+      "cta_link": "mailto:hello@maisoneclatstudio.co.uk?subject=Can%20I%20see%20some%20work%3F"
+    },
+    {
+      "id": "about",
+      "tab_title": "About",
+      "heading": "A studio with an",
+      "highlight": "engineer",
+      "lede": "",
+      "body": "Maison Éclat is a small UK studio for brand, marketing and applied AI. It's run by Mickey Ncube, who spent 25 years in enterprise technology before turning that know-how on brands.\n\nThat means creative work that's also practical: things that look good, launch properly and keep running without you babysitting them.",
+      "items": [],
+      "show_work": false,
+      "cta_label": "Get in touch →",
+      "cta_link": "mailto:hello@maisoneclatstudio.co.uk"
+    },
+    {
+      "id": "contact",
+      "tab_title": "Contact",
+      "heading": "Say",
+      "highlight": "hello",
+      "lede": "Tell us what you're building, launching or stuck on.",
+      "body": "We reply within two working days.",
+      "items": [],
+      "show_work": false,
+      "show_email": true,
+      "cta_label": "Write an email →",
+      "cta_link": "mailto:hello@maisoneclatstudio.co.uk?subject=Hello%20Maison%20%C3%89clat"
+    }
+  ],
+  "work": []
+}

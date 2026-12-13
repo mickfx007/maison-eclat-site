@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Maison Éclat — Site editor</title>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+  // ---------- Live preview pane (right-hand side of the editor) ----------
+  // Shows every part of the site as it will look, updating as you type.
+  CMS.registerPreviewStyle('/admin/preview.css');
+
+  var SitePreview = createClass({
+    asset: function (p) { if (!p) return ''; var a = this.props.getAsset(p); return a ? a.toString() : p; },
+    list: function (key) { var v = this.props.entry.getIn(['data', key]); return v ? v.toJS() : []; },
+    render: function () {
+      var d = this.props.entry.get('data');
+      var site = (d.get('site') && d.get('site').toJS()) || {};
+      var news = (d.get('newsprint') && d.get('newsprint').toJS()) || {};
+      var self = this;
+      var work = this.list('work');
+
+      var windows = this.list('windows').map(function (w) {
+        return h('section', { className: 'win', key: w.id },
+          h('header', {}, h('span', { className: 'dots' }, '● ● ●'), h('h3', {}, w.tab_title || ''), h('code', {}, 'id: ' + (w.id || ''))),
+          h('div', { className: 'body' },
+            h('h2', {}, (w.heading || '') + ' ', w.highlight ? h('span', { className: 'hl' }, w.highlight) : null),
+            w.lede ? h('div', { className: 'lede' }, w.lede) : null,
+            (w.body || '').split(/\n\s*\n/).filter(Boolean).map(function (p, i) { return h('p', { key: i }, p); }),
+            w.show_email && site.contact_email ? h('p', { className: 'email' }, site.contact_email) : null,
+            (w.items || []).length ? h('ul', {}, w.items.map(function (it, i) { return h('li', { key: i }, h('b', {}, it.title), it.text); })) : null,
+            w.show_work ? (work.length ? h('div', { className: 'work-grid' }, work.map(function (k, i) {
+              return h('div', { className: 'work-card', key: i },
+                h('div', { className: 'img' }, k.image ? h('img', { src: self.asset(k.image) }) : null),
+                h('div', { className: 'meta' }, k.category ? h('div', { className: 'cat' }, k.category) : null, h('b', {}, k.title), k.summary ? h('span', {}, k.summary) : null));
+            })) : h('p', { className: 'muted' }, '(Work gallery is on, but no projects added yet.)')) : null,
+            w.cta_label ? h('span', { className: 'cta' }, w.cta_label) : null
+          ));
+      });
+
+      var chip = function (label, sub, target, cls) { return h('div', { className: 'chip ' + (cls || '') }, h('b', {}, label), sub ? h('small', {}, sub) : null, h('em', {}, '→ ' + (target || ''))); };
+
+      return h('div', { className: 'pv' },
+        h('div', { className: 'bar' }, h('b', {}, site.brand_name || ''), this.list('menu').map(function (m, i) { return h('span', { key: i }, m.label); })),
+        h('div', { className: 'hero' },
+          site.logo ? h('img', { className: 'logo', src: this.asset(site.logo), alt: site.logo_alt || '' }) : null,
+          h('div', { className: 'news' }, h('b', {}, news.headline || ''), h('span', {}, news.text || ''))),
+        h('h4', {}, 'Sticky notes'),
+        h('div', { className: 'row' }, this.list('notes').map(function (n, i) { return h('div', { key: i, className: 'note ' + (n.colour || ''), style: { transform: 'rotate(' + (n.rotate || 0) + 'deg)' } }, h('b', {}, n.title), n.subtitle ? h('small', {}, n.subtitle) : null); })),
+        h('h4', {}, 'Desktop icons'),
+        h('div', { className: 'row' }, this.list('icons').map(function (ic, i) {
+          return h('div', { key: i, className: 'icon' }, h('div', { className: 'thumb t-' + (ic.style || 'paper') }, ic.image ? h('img', { src: self.asset(ic.image) }) : (ic.glyph || '')), h('span', {}, ic.label));
+        })),
+        h('h4', {}, 'Bottom dock'),
+        h('div', { className: 'row dock' }, this.list('dock').map(function (a, i) { return h('div', { key: i, className: 'app c-' + (a.colour || 'paper') }, a.symbol === 'text' ? (a.short_text || '') : '◆', h('small', {}, a.label)); })),
+        h('h4', {}, 'Windows'),
+        windows,
+        h('p', { className: 'tip' }, 'Tip: after "Save", set the status to Ready and use "View preview" at the top to see the full interactive site before you Publish.')
+      );
+    }
+  });
+  CMS.registerPreviewTemplate('content', SitePreview);
+  </script>
+</body>
+</html>

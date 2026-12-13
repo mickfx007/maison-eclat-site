@@ -1,0 +1,157 @@
+# Maison Éclat — site editor (Decap CMS)
+# Editors log in with GitHub at https://maisoneclatstudio.co.uk/admin
+backend:
+  name: github
+  repo: GITHUB_OWNER/maison-eclat-site   # <- set to your GitHub username/repo
+  branch: main
+  # Netlify provides the GitHub login (OAuth) for sites it hosts.
+  base_url: https://api.netlify.com
+
+# Draft → In review → Ready → Publish. Each draft gets its own live preview link.
+publish_mode: editorial_workflow
+show_preview_links: true
+
+site_url: https://maisoneclatstudio.co.uk
+display_url: https://maisoneclatstudio.co.uk
+logo_url: /images/logo.png
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: site
+    label: Website
+    description: "Everything on the Maison Éclat site. Change it, preview it, then Publish."
+    editor:
+      preview: true
+    files:
+      - name: content
+        label: "Site content"
+        file: content/site.json
+        format: json
+        fields:
+          - label: "Basics"
+            name: site
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Browser tab title", name: title, widget: string }
+              - { label: "Google description", name: description, widget: text, hint: "One or two sentences shown in search results." }
+              - { label: "Name in the top bar", name: brand_name, widget: string }
+              - { label: "Logo", name: logo, widget: image, choose_url: false }
+              - { label: "Logo description (for screen readers)", name: logo_alt, widget: string }
+              - { label: "Contact email", name: contact_email, widget: string }
+              - { label: "Show the clock in the top bar", name: show_clock, widget: boolean, default: true }
+
+          - label: "Newsprint text (behind the logo)"
+            name: newsprint
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Headline", name: headline, widget: string }
+              - { label: "Text", name: text, widget: text }
+
+          - label: "Top menu"
+            name: menu
+            widget: list
+            collapsed: true
+            summary: "{{fields.label}} → {{fields.target}}"
+            hint: "Links across the top bar."
+            fields:
+              - { label: "Label", name: label, widget: string }
+              - { label: "Opens", name: target, widget: string, hint: "A window ID (brand, marketing, ai, work, about, contact or one you add below) or a full link, e.g. https://instagram.com/... or mailto:hello@..." }
+              - { label: "Hide on phones", name: hide_on_mobile, widget: boolean, default: false }
+
+          - label: "Bottom dock (main menu)"
+            name: dock
+            widget: list
+            collapsed: true
+            summary: "{{fields.label}} → {{fields.target}}"
+            fields:
+              - { label: "Label (shown on hover)", name: label, widget: string }
+              - { label: "Icon", name: symbol, widget: select, default: "text", options: [ { label: "Short text", value: "text" }, { label: "Folder", value: "folder" }, { label: "Person", value: "person" }, { label: "Envelope", value: "mail" }, { label: "Star", value: "star" } ] }
+              - { label: "Short text (if Icon = Short text)", name: short_text, widget: string, required: false, hint: "1–2 characters, e.g. B, M, AI" }
+              - { label: "Colour", name: colour, widget: select, options: [ red, yellow, ink, white, paper, blue ] }
+              - { label: "Opens", name: target, widget: string, hint: "Window ID or a full link." }
+              - { label: "Divider after this item", name: divider_after, widget: boolean, default: false, required: false }
+
+          - label: "Sticky notes"
+            name: notes
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Title", name: title, widget: string }
+              - { label: "Small text", name: subtitle, widget: string, required: false }
+              - { label: "Paper", name: colour, widget: select, options: [ { label: "Yellow sticky", value: "yellow" }, { label: "Lined paper", value: "paper" } ] }
+              - { label: "Opens", name: target, widget: string, hint: "Window ID or a full link." }
+              - { label: "Pinned to corner", name: anchor, widget: select, default: "left-top", options: [ left-top, right-top, left-bottom, right-bottom ] }
+              - { label: "Distance from side (%)", name: x, widget: number, value_type: int, min: 0, max: 90 }
+              - { label: "Distance from top/bottom (%)", name: y, widget: number, value_type: int, min: 0, max: 90 }
+              - { label: "Tilt (degrees)", name: rotate, widget: number, value_type: int, min: -15, max: 15, default: 0 }
+
+          - label: "Handwritten notes"
+            name: scribbles
+            widget: list
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Text (new line = line break)", name: text, widget: text }
+              - { label: "Pinned to corner", name: anchor, widget: select, default: "left-top", options: [ left-top, right-top, left-bottom, right-bottom ] }
+              - { label: "Distance from side (%)", name: x, widget: number, value_type: int }
+              - { label: "Distance from top/bottom (%)", name: y, widget: number, value_type: int }
+              - { label: "Show arrow", name: arrow, widget: boolean, default: false }
+
+          - label: "Desktop icons"
+            name: icons
+            widget: list
+            collapsed: true
+            summary: "{{fields.label}} → {{fields.target}}"
+            hint: "The draggable tiles around the logo. Visitors double-click to open them."
+            fields:
+              - { label: "Label", name: label, widget: string }
+              - { label: "Tile style", name: style, widget: select, default: "paper", options: [ red, ink, yellow, paper, dots, dots-stripe, paper-rings, red-ring, paper-bars ] }
+              - { label: "Symbol on tile", name: glyph, widget: string, required: false, hint: "One character or emoji, e.g. É → # ▶ ✦" }
+              - { label: "Picture instead (optional)", name: image, widget: image, required: false, choose_url: false, hint: "Square images look best." }
+              - { label: "Opens", name: target, widget: string, hint: "Window ID or a full link." }
+              - { label: "Across (%)", name: x, widget: number, value_type: int, min: 0, max: 95 }
+              - { label: "Down (%)", name: y, widget: number, value_type: int, min: 0, max: 90 }
+
+          - label: "Windows (pages)"
+            name: windows
+            widget: list
+            collapsed: true
+            summary: "{{fields.tab_title}} (id: {{fields.id}})"
+            hint: "Each window opens from the menu, dock, notes or icons using its ID."
+            fields:
+              - { label: "ID (short, lowercase, no spaces)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and dashes only"] }
+              - { label: "Title bar", name: tab_title, widget: string }
+              - { label: "Heading", name: heading, widget: string }
+              - { label: "Highlighted words (red)", name: highlight, widget: string, required: false }
+              - { label: "Handwritten line", name: lede, widget: string, required: false }
+              - { label: "Text (blank line = new paragraph)", name: body, widget: text, required: false }
+              - label: "Cards"
+                name: items
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: title, widget: string }
+                  - { label: "Text", name: text, widget: text }
+              - { label: "Show the Work gallery here", name: show_work, widget: boolean, default: false }
+              - { label: "Show the contact email large", name: show_email, widget: boolean, default: false, required: false }
+              - { label: "Button text", name: cta_label, widget: string, required: false }
+              - { label: "Button link", name: cta_link, widget: string, required: false, hint: "e.g. mailto:hello@maisoneclatstudio.co.uk or https://..." }
+
+          - label: "Work gallery"
+            name: work
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            hint: "Projects shown in any window with 'Show the Work gallery here' switched on."
+            fields:
+              - { label: "Project title", name: title, widget: string }
+              - { label: "Category", name: category, widget: string, required: false, hint: "e.g. Brand identity, AI video" }
+              - { label: "Image", name: image, widget: image, choose_url: false }
+              - { label: "Short description", name: summary, widget: text, required: false }
+              - { label: "Link (optional)", name: link, widget: string, required: false }
